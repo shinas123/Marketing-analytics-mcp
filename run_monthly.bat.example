@@ -1,0 +1,8 @@
+@echo off
+REM Rename to run_monthly.bat and update the path below if your repo lives elsewhere.
+cd /d "%~dp0"
+if not exist "logs" mkdir logs
+set PYTHONIOENCODING=utf-8
+echo. >> "logs\monthly.log"
+echo ========== %DATE% %TIME% ========== >> "logs\monthly.log"
+".venv\Scripts\python.exe" report_generator.py --period monthly --email >> "logs\monthly.log" 2>&1

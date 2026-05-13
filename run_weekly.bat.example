@@ -1,0 +1,8 @@
+@echo off
+REM Rename to run_weekly.bat and update the path below if your repo lives elsewhere.
+cd /d "%~dp0"
+if not exist "logs" mkdir logs
+set PYTHONIOENCODING=utf-8
+echo. >> "logs\weekly.log"
+echo ========== %DATE% %TIME% ========== >> "logs\weekly.log"
+".venv\Scripts\python.exe" report_generator.py --period weekly --email >> "logs\weekly.log" 2>&1

@@ -1,0 +1,24 @@
+# Secrets
+.env
+.secrets/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Generated reports & logs
+reports/
+logs/
+*.pdf
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
