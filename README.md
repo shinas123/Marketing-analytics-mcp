@@ -1,6 +1,6 @@
 # Marketing Analytics MCP
 
-A [Model Context Protocol](https://modelcontextprotocol.io/) server that gives **Claude** direct, read-only access to **Meta Ads** + **Google Analytics 4** — plus a one-command branded PDF report generator that emails weekly/monthly performance digests on a schedule.
+A [Model Context Protocol](https://modelcontextprotocol.io/) server that gives **Claude** direct, read-only access to **Meta Ads, Google Analytics 4, Search Console and Google Ads** — plus a one-command branded PDF report generator that emails weekly/monthly performance digests on a schedule.
 
 Built so a marketing team can ask Claude *"how did our top-of-funnel campaigns do last week vs prior?"* in plain English and get a real answer from live data, or wake up to a branded PDF in their inbox every Monday morning.
 
@@ -10,10 +10,12 @@ Built so a marketing team can ask Claude *"how did our top-of-funnel campaigns d
 
 ### 1. The MCP server (`server.py`)
 
-Exposes 7 tools to Claude Desktop or Claude Code:
+Exposes 9 tools to Claude Desktop or Claude Code:
 
 | Tool | What it does |
 | --- | --- |
+| `search_console_performance` | Top organic search queries, pages, countries or devices by clicks |
+| `google_ads_campaigns` | Google Ads campaigns by spend, with clicks, CTR and conversions |
 | `meta_list_ad_accounts` | List Meta ad accounts the token can read |
 | `meta_list_campaigns` | List campaigns in an account |
 | [`meta_compare_periods`](docs/meta-periods.md) | Compare account spend, impressions, clicks, CTR, CPC and CPM with the preceding period of equal length |
@@ -22,7 +24,7 @@ Exposes 7 tools to Claude Desktop or Claude Code:
 | `ga4_realtime` | Last-30-min active users |
 | `channel_roas_summary` | Combined Meta + GA4 view for the same window |
 
-Every tool takes `account_id` / `property_id` as parameters — one running server serves any number of accounts and properties. No re-config needed when you add a client.
+See [Google report setup and sample prompts](https://github.com/shinas123/Marketing-analytics-mcp/blob/main/docs/google-reports.md). Each report uses the account or property you specify, subject to the configured credentials.
 
 ### 2. The PDF report generator (`report_generator.py`)
 
@@ -44,9 +46,14 @@ Two `.bat.example` templates wire it into Windows Task Scheduler so reports land
 
 ### 1. Install
 
+Use Python 3.11 or later. For an MCP-only install from the repository root,
+run `python -m pip install .` and start `shinas-marketing-mcp`. The installed
+command reads credentials from the process environment. For PDF reports,
+scheduling and local .env support, use the source checkout below.
+
 ```powershell
-git clone https://github.com/YOUR_USERNAME/marketing-analytics-mcp.git
-cd marketing-analytics-mcp
+git clone https://github.com/shinas123/Marketing-analytics-mcp.git
+cd Marketing-analytics-mcp
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -193,6 +200,13 @@ BRAND_ACCENT_HEX=#D4A017
 `BRAND_NAME` shows in the PDF header, footer, email subject, and HTML email banner. Colors drive the header band, accent stripe, table headers, and KPI grid.
 
 ---
+
+## Testing and packaging
+
+Run `python -m unittest discover -s tests -v` from the checkout after installation.
+Tests use simulated responses. Build the MCP package with `python -m pip install build twine`,
+`python -m build` and `python -m twine check --strict dist/*`. PDF reporting remains
+available from the GitHub checkout.
 
 ## Stack
 

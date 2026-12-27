@@ -4,11 +4,17 @@ from __future__ import annotations
 import os
 from typing import Any
 
-from meta_periods import register as register_period_comparison
+if __package__:
+    from .meta_periods import register as register_period_comparison
+    from .google_reports import google_ads_campaigns, search_console_performance
+else:
+    from meta_periods import register as register_period_comparison
+    from google_reports import google_ads_campaigns, search_console_performance
 from dotenv import load_dotenv
 from mcp.server.fastmcp import FastMCP
 
-load_dotenv()
+if not __package__:
+    load_dotenv()
 
 # --- Meta setup ---
 from facebook_business.api import FacebookAdsApi
@@ -46,6 +52,8 @@ def _normalize_account_id(account_id: str) -> str:
 
 
 mcp = FastMCP("marketing-analytics")
+mcp.tool()(google_ads_campaigns)
+mcp.tool()(search_console_performance)
 
 
 # =============== Meta tools ===============
@@ -254,5 +262,9 @@ def channel_roas_summary(
     return {"meta": meta_rows, "ga4": ga4_rows}
 
 
-if __name__ == "__main__":
+def main():
     mcp.run()
+
+
+if __name__ == "__main__":
+    main()

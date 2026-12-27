@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "shinas-marketing-analytics-mcp"
+version = "0.1.0"
+description = "Read-only MCP reports for Meta Ads, Google Analytics, Google Ads and Search Console"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Shinas AR"}]
+dependencies = [
+  "mcp[cli]>=1.12,<2",
+  "facebook-business>=20",
+  "google-analytics-data>=0.18",
+  "google-auth>=2.30",
+  "python-dotenv>=1",
+  "google-ads>=28",
+  "google-api-python-client>=2.100",
+]
+
+[project.urls]
+Repository = "https://github.com/shinas123/Marketing-analytics-mcp"
+
+[project.scripts]
+shinas-marketing-mcp = "shinas_marketing_mcp.server:main"
+
+[tool.hatch.build.targets.sdist]
+include = ["/server.py", "/meta_periods.py", "/google_reports.py", "/docs/*.md", "/tests/*.py"]
+
+[tool.hatch.build.targets.wheel]
+only-include = ["server.py", "meta_periods.py", "google_reports.py"]
+
+[tool.hatch.build.targets.wheel.sources]
+"" = "shinas_marketing_mcp"
