@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 from typing import Any
 
+from meta_periods import register as register_period_comparison
 from dotenv import load_dotenv
 from mcp.server.fastmcp import FastMCP
 
@@ -110,6 +111,9 @@ def meta_campaign_insights(
         fields=fields, params=params
     )
     return [dict(i) for i in insights]
+
+
+register_period_comparison(mcp, meta_campaign_insights)
 
 
 @mcp.tool()

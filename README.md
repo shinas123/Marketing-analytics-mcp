@@ -10,12 +10,13 @@ Built so a marketing team can ask Claude *"how did our top-of-funnel campaigns d
 
 ### 1. The MCP server (`server.py`)
 
-Exposes 6 tools to Claude Desktop or Claude Code:
+Exposes 7 tools to Claude Desktop or Claude Code:
 
 | Tool | What it does |
 | --- | --- |
 | `meta_list_ad_accounts` | List Meta ad accounts the token can read |
 | `meta_list_campaigns` | List campaigns in an account |
+| [`meta_compare_periods`](docs/meta-periods.md) | Compare account spend, impressions, clicks, CTR, CPC and CPM with the preceding period of equal length |
 | `meta_campaign_insights` | Spend, ROAS, CPL, conversions by campaign/adset/ad — with optional breakdowns (age, gender, country, placement, device) |
 | `ga4_run_report` | Generic GA4 report — any dimensions x metrics x date range |
 | `ga4_realtime` | Last-30-min active users |
@@ -114,6 +115,8 @@ claude mcp add marketing-analytics "C:\path\to\marketing-analytics-mcp\.venv\Scr
 `claude mcp list` to verify. The tools are then available in any Claude Code session.
 
 ### Example prompts
+
+> *"Use meta_compare_periods for act_1234567890 from 2026-12-08 through 2026-12-14. Did spend grow faster than clicks?"*
 
 > *"Pull last 30 days of Meta campaign performance for account act_1234567890, broken down by country. Which 3 countries have the best CPL?"*
 
